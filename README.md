@@ -1,2 +1,14 @@
-# 06.TokQ-A
-A very cute, simple pet that asks cozy questions to help introverted streamers keep the conversation flowing—zero pressure, just good vibes. G
+##
+
+![App Screenshot](https://garciakim.github.io/06.TokiQ-A/images/site_screenshot.png)
+
+
+
+# 🌸 TokiQ&A - Cute Pet Prompter 🌸
+It is not designed as an OBS layout, but as a small tool to help new streamers keep talking during their stream—even when no one in chat is asking questions.
+I originally created this small pet assistant and used AI assistance to make it more flexible and customizable for other users.
+
+## Stuff Used
+
+HTML, CSS & JavaScript
+"AI-assisted Coding" / HITL to make changes on the CSS - hovers, JS - polygons and JS - Default values
