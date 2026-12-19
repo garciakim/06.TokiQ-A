@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🌸 TokiQ&A - Cute Pet Prompter 🌸</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&family=Comfortaa:wght@400;700&family=Fredoka:wght@300..700&family=M+PLUS+Rounded+1c:wght@100;300;400;500;700;800;900&family=Nunito:ital,wght@0,300..900;1,300..900&family=Pacifico&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css" rel="stylesheet">
+  
+</head>
+<body>
+  <main class="app-card" id="appCard">
+    <!-- Top Header with Companion Switcher & Layout Toggle -->
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-title">
+           <h1>🌸 TokiQ&A - Cute Prompter <span class="kawaii-heart-badge">ver 1</span></h1>
+            <p class="subtitle">A cute pet that asks cozy questions for new and introverted streamers...you've got this! ✨</p>
+        </span>
+      </div>
+
+      <div class="header-actions">
+        <div class="layout-toggle" role="group" aria-label="Switch layout mode">
+          <button id="layoutDesktopBtn" type="button" class="layout-btn active" title="Desktop 2-column mode">
+            <span aria-hidden="true">🖥️</span>
+            <span>Desktop</span>
+          </button>
+          <button id="layoutPhoneBtn" type="button" class="layout-btn" title="Phone 1-column mode (controls at bottom)">
+            <span aria-hidden="true">📱</span>
+            <span>Phone</span>
+          </button>
+        </div>
+
+        <div class="pet-selector" role="group" aria-label="Select virtual companion">
+          <!-- Fire Fox Button -->
+          <button id="selectFoxBtn" type="button" class="pet-btn active" title="Fire Fox">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5.5 11 L4 3.5 L10 7.5 Z" fill="#e88c46" stroke="#4d3226" stroke-width="1.6" stroke-linejoin="round" />
+              <path d="M18.5 11 L20 3.5 L14 7.5 Z" fill="#e88c46" stroke="#4d3226" stroke-width="1.6" stroke-linejoin="round" />
+              <ellipse cx="12" cy="13.5" rx="7.2" ry="6.2" fill="#e88c46" stroke="#4d3226" stroke-width="1.6" />
+              <path d="M6.2 14.5 Q12 19 17.8 14.5 Q16 18.8 12 19.2 Q8 18.8 6.2 14.5 Z" fill="#fff4e3" />
+              <circle cx="9.2" cy="13" r="1.05" fill="#4d3226" />
+              <circle cx="14.8" cy="13" r="1.05" fill="#4d3226" />
+              <path d="M10.5 15.2 Q11.3 16 12 15.2 Q12.7 16 13.5 15.2" fill="none" stroke="#4d3226" stroke-width="1.15" stroke-linecap="round" />
+            </svg>
+            <span>Fox</span>
+          </button>
+
+          <!-- Unicorn Button -->
+          <button id="selectUniBtn" type="button" class="pet-btn" title="Unicorn">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M10.5 7.5 L12 2 L13.8 7.5 Z" fill="#f2cf7e" stroke="#4d3226" stroke-width="1.4" stroke-linejoin="round" />
+              <ellipse cx="12" cy="14" rx="7" ry="6" fill="#fff7ee" stroke="#4d3226" stroke-width="1.6" />
+              <path d="M7.5 9 Q11.5 6.5 15.8 9 Q13 11.2 9.5 10.8 Z" fill="#f5b8d0" stroke="#4d3226" stroke-width="1.2" stroke-linejoin="round" />
+              <circle cx="9.2" cy="13.8" r="1" fill="#4d3226" />
+              <circle cx="14.8" cy="13.8" r="1" fill="#4d3226" />
+              <path d="M10.8 15.8 Q12 16.8 13.2 15.8" fill="none" stroke="#4d3226" stroke-width="1.15" stroke-linecap="round" />
+            </svg>
+            <span>Uni</span>
+          </button>
+
+          <!-- Cthulhu Button -->
+          <button id="selectCthBtn" type="button" class="pet-btn" title="Cthulhu">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12 C2 10, 2 16, 6 15 Z" fill="#529e8d" stroke="#2d1e17" stroke-width="1.4" stroke-linejoin="round" />
+              <path d="M19 12 C22 10, 22 16, 18 15 Z" fill="#529e8d" stroke="#2d1e17" stroke-width="1.4" stroke-linejoin="round" />
+              <ellipse cx="12" cy="12" rx="6.8" ry="6.2" fill="#63b39f" stroke="#2d1e17" stroke-width="1.6" />
+              <path d="M8.5 15.5 Q7.5 19.5 9.5 20.5" fill="none" stroke="#2d1e17" stroke-width="2" stroke-linecap="round" />
+              <path d="M12 16 Q12 20.5 12 21" fill="none" stroke="#2d1e17" stroke-width="2" stroke-linecap="round" />
+              <path d="M15.5 15.5 Q16.5 19.5 14.5 20.5" fill="none" stroke="#2d1e17" stroke-width="2" stroke-linecap="round" />
+              <circle cx="9.2" cy="11.5" r="1.1" fill="#2d1e17" />
+              <circle cx="14.8" cy="11.5" r="1.1" fill="#2d1e17" />
+            </svg>
+            <span>Cth</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="app-grid">
+      <!-- Column 1 (60%): Pet Stage & API Keys -->
+      <div class="col-main">
+        <!-- Companion Stage & Speech Bubble -->
+        <section class="stage" aria-live="polite">
+          <div id="speechBubble" class="speech-bubble">
+            Ready when you are! Pick a game below and let's hang out.
+          </div>
+
+          <button id="petButton" type="button" class="pet-button" title="Click to pet your companion">
+            <div id="petWrapper" class="pet-wrapper">
+              <!-- Storybook Chibi Fire Fox (Sticker Style) -->
+              <svg id="foxSvg" class="pet-svg" viewBox="0 0 180 155" aria-label="Chibi Fire Fox">
+                <ellipse cx="90" cy="140" rx="44" ry="6" fill="#120d0c" opacity="0.32" />
+                <g class="wag-tail">
+                  <path d="M110 116 C140 116, 154 92, 143 68 C138 58, 128 65, 127 74 C121 86, 113 96, 102 104 Z" fill="#f19a56" stroke="#2d1e17" stroke-width="4.5" stroke-linejoin="round" />
+                  <path d="M143 68 C138 58, 128 65, 127 74 C132 76, 134 80, 131 86 C138 86, 146 77, 143 68 Z" fill="#fff6ea" stroke="#2d1e17" stroke-width="3" stroke-linejoin="round" />
+                  <path d="M138 59 C140 50, 148 50, 147 59 C150 57, 152 62, 148 65 C143 66, 138 64, 138 59 Z" fill="#ffd98a" stroke="#2d1e17" stroke-width="2.4" stroke-linejoin="round" />
+                </g>
+                <path d="M58 92 C50 112, 54 132, 72 137 C84 140, 96 140, 108 137 C126 132, 130 112, 122 92 Z" fill="#f19a56" stroke="#2d1e17" stroke-width="4.5" stroke-linejoin="round" />
+                <ellipse cx="90" cy="112" rx="22" ry="18" fill="#fff6ea" />
+                <g>
+                  <path d="M72 95 L74 108 M108 95 L106 108" stroke="#8fb998" stroke-width="4" stroke-linecap="round" />
+                  <path d="M72 95 L74 108 M108 95 L106 108" stroke="#2d1e17" stroke-width="1.6" stroke-linecap="round" fill="none" />
+                  <path d="M68 106 Q90 112 112 106 L116 128 Q90 135 64 128 Z" fill="#b8d8be" stroke="#2d1e17" stroke-width="3" stroke-linejoin="round" />
+                  <path d="M66.5 113 Q90 118 113.5 113" fill="none" stroke="#6f9c78" stroke-width="2" stroke-linecap="round" />
+                  <path d="M75 117.5 Q90 120.5 105 117.5 L106.5 126 Q90 130.5 73.5 126 Z" fill="#a2cba9" stroke="#2d1e17" stroke-width="1.6" stroke-linejoin="round" />
+                  <path d="M77.5 119.5 Q90 122 102.5 119.5" fill="none" stroke="#fffaf3" stroke-width="1.1" stroke-dasharray="2.2 2" stroke-linecap="round" />
+                  <rect x="86.5" y="121.2" width="6.5" height="4.8" rx="1.2" fill="#fffaf3" stroke="#2d1e17" stroke-width="1" />
+                  <path d="M93 122.4 C95 122.4, 95 124.8, 93 124.8" fill="none" stroke="#2d1e17" stroke-width="0.9" stroke-linecap="round" />
+                  <path d="M88.5 120 Q88 118.6 89 117.8" fill="none" stroke="#6f9c78" stroke-width="0.9" stroke-linecap="round" />
+                  <path d="M91 120 Q90.5 118.6 91.5 117.8" fill="none" stroke="#6f9c78" stroke-width="0.9" stroke-linecap="round" />
+                  <circle cx="74" cy="108" r="1.4" fill="#fffaf3" stroke="#2d1e17" stroke-width="0.9" />
+                  <circle cx="106" cy="108" r="1.4" fill="#fffaf3" stroke="#2d1e17" stroke-width="0.9" />
+                </g>
+                <ellipse cx="76" cy="135" rx="10" ry="6.5" fill="#f19a56" stroke="#2d1e17" stroke-width="3.6" />
+                <ellipse cx="104" cy="135" rx="10" ry="6.5" fill="#f19a56" stroke="#2d1e17" stroke-width="3.6" />
+                <path d="M60 56 C48 36, 52 18, 66 26 L82 44 Z" fill="#f19a56" stroke="#2d1e17" stroke-width="4.5" stroke-linejoin="round" />
+                <path d="M62 49 C56 38, 58 29, 65 33 L74 44 Z" fill="#ffd9df" />
+                <path d="M120 56 C132 36, 128 18, 114 26 L98 44 Z" fill="#f19a56" stroke="#2d1e17" stroke-width="4.5" stroke-linejoin="round" />
+                <path d="M118 49 C124 38, 122 29, 115 33 L106 44 Z" fill="#ffd9df" />
+                <ellipse cx="90" cy="74" rx="40" ry="33" fill="#f19a56" stroke="#2d1e17" stroke-width="4.5" />
+                <path d="M52 78 C54 94, 70 105, 90 105 C110 105, 126 94, 128 78 C118 76, 108 82, 90 82 C72 82, 62 76, 52 78 Z" fill="#fff6ea" />
+                <ellipse cx="62" cy="84" rx="9" ry="5.5" fill="#f6a6b8" opacity="0.55" />
+                <ellipse cx="118" cy="84" rx="9" ry="5.5" fill="#f6a6b8" opacity="0.55" />
+                <g class="eye-blink">
+                  <circle cx="72" cy="72" r="9.5" fill="#3a241b" />
+                  <circle cx="72" cy="74" r="6" fill="#5e3a28" />
+                  <path d="M75 65.5 L76.2 68.1 L79 68.4 L76.9 70.2 L77.5 72.9 L75 71.4 L72.5 72.9 L73.1 70.2 L71 68.4 L73.8 68.1 Z" fill="#ffffff" />
+                  <circle cx="68.5" cy="76.5" r="2.1" fill="#ffe18d" />
+                  <circle cx="108" cy="72" r="9.5" fill="#3a241b" />
+                  <circle cx="108" cy="74" r="6" fill="#5e3a28" />
+                  <path d="M111 65.5 L112.2 68.1 L115 68.4 L112.9 70.2 L113.5 72.9 L111 71.4 L108.5 72.9 L109.1 70.2 L107 68.4 L109.8 68.1 Z" fill="#ffffff" />
+                  <circle cx="104.5" cy="76.5" r="2.1" fill="#ffe18d" />
+                </g>
+                <ellipse cx="90" cy="78" rx="2.4" ry="1.8" fill="#4d3226" />
+                <path d="M84 82.5 Q87 86 90 82 Q93 86 96 82.5" fill="none" stroke="#4d3226" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                <g id="foxCoffee" class="hidden">
+                  <rect x="132" y="108" width="22" height="19" rx="5" fill="#fff7ee" stroke="#2d1e17" stroke-width="3.2" />
+                  <path d="M154 113 C161 113, 161 121, 154 121" fill="none" stroke="#2d1e17" stroke-width="3.2" stroke-linecap="round" />
+                  <path class="steam-line" d="M139 102 Q137 97 140 93" fill="none" stroke="#e9c46a" stroke-width="2.2" stroke-linecap="round" />
+                  <path class="steam-line delay" d="M147 102 Q145 97 148 93" fill="none" stroke="#e9c46a" stroke-width="2.2" stroke-linecap="round" />
+                </g>
+              </svg>
+
+              <!-- Storybook Chibi Unicorn (Sticker Style) -->
+              <svg id="uniSvg" class="pet-svg hidden" viewBox="0 0 180 155" aria-label="Chibi Unicorn">
+                <ellipse cx="90" cy="140" rx="44" ry="6" fill="#120d0c" opacity="0.32" />
+                <g class="wag-tail">
+                  <path d="M114 116 C138 118, 150 98, 140 78 C134 68, 122 72, 124 84 C118 92, 110 100, 108 110 Z" fill="#f5b8d0" stroke="#2d1e17" stroke-width="4.5" stroke-linejoin="round" />
+                  <path d="M136 96 C132 108, 118 116, 110 112 C116 106, 126 100, 136 96 Z" fill="#d9c2f0" />
+                </g>
+                <path d="M58 90 C52 110, 56 132, 70 137 C82 140, 98 140, 110 137 C124 132, 128 110, 122 90 Z" fill="#fffaf3" stroke="#2d1e17" stroke-width="4.5" stroke-linejoin="round" />
+                <g>
+                  <path d="M72 95 L74 108 M108 95 L106 108" stroke="#8fb998" stroke-width="4" stroke-linecap="round" />
+                  <path d="M72 95 L74 108 M108 95 L106 108" stroke="#2d1e17" stroke-width="1.6" stroke-linecap="round" fill="none" />
+                  <path d="M68 106 Q90 112 112 106 L116 128 Q90 135 64 128 Z" fill="#b8d8be" stroke="#2d1e17" stroke-width="3" stroke-linejoin="round" />
+                  <path d="M66.5 113 Q90 118 113.5 113" fill="none" stroke="#6f9c78" stroke-width="2" stroke-linecap="round" />
+                  <path d="M75 117.5 Q90 120.5 105 117.5 L106.5 126 Q90 130.5 73.5 126 Z" fill="#a2cba9" stroke="#2d1e17" stroke-width="1.6" stroke-linejoin="round" />
+                  <path d="M77.5 119.5 Q90 122 102.5 119.5" fill="none" stroke="#fffaf3" stroke-width="1.1" stroke-dasharray="2.2 2" stroke-linecap="round" />
+                  <rect x="86.5" y="121.2" width="6.5" height="4.8" rx="1.2" fill="#fffaf3" stroke="#2d1e17" stroke-width="1" />
+                  <path d="M93 122.4 C95 122.4, 95 124.8, 93 124.8" fill="none" stroke="#2d1e17" stroke-width="0.9" stroke-linecap="round" />
+                  <path d="M88.5 120 Q88 118.6 89 117.8" fill="none" stroke="#6f9c78" stroke-width="0.9" stroke-linecap="round" />
+                  <path d="M91 120 Q90.5 118.6 91.5 117.8" fill="none" stroke="#6f9c78" stroke-width="0.9" stroke-linecap="round" />
+                  <circle cx="74" cy="108" r="1.4" fill="#fffaf3" stroke="#2d1e17" stroke-width="0.9" />
+                  <circle cx="106" cy="108" r="1.4" fill="#fffaf3" stroke="#2d1e17" stroke-width="0.9" />
+                </g>
+                <ellipse cx="76" cy="135" rx="10" ry="6.5" fill="#f5b8d0" stroke="#2d1e17" stroke-width="3.6" />
+                <ellipse cx="104" cy="135" rx="10" ry="6.5" fill="#f5b8d0" stroke="#2d1e17" stroke-width="3.6" />
+                <path d="M64 56 C54 38, 56 26, 66 32 L78 46 Z" fill="#fffaf3" stroke="#2d1e17" stroke-width="4.5" stroke-linejoin="round" />
+                <path d="M63 48 C59 38, 60 33, 66 36 L72 44 Z" fill="#f5b8d0" />
+                <path d="M116 56 C126 38, 124 26, 114 32 L102 46 Z" fill="#fffaf3" stroke="#2d1e17" stroke-width="4.5" stroke-linejoin="round" />
+                <path d="M117 48 C121 38, 120 33, 114 36 L108 44 Z" fill="#f5b8d0" />
+                <ellipse cx="90" cy="74" rx="40" ry="33" fill="#fffaf3" stroke="#2d1e17" stroke-width="4.5" />
+                <path d="M60 56 C56 42, 76 34, 92 36 C108 38, 122 46, 118 58 C106 60, 96 52, 86 56 C78 60, 70 64, 60 56 Z" fill="#f5b8d0" stroke="#2d1e17" stroke-width="3.6" stroke-linejoin="round" />
+                <path d="M88 37 C100 37, 112 43, 114 54 C104 54, 96 48, 88 37 Z" fill="#d9c2f0" />
+                <path d="M81 44 L90 14 L99 44 Z" fill="#f2cf7e" stroke="#2d1e17" stroke-width="3.5" stroke-linejoin="round" />
+                <line x1="85" y1="34" x2="95" y2="30.5" stroke="#2d1e17" stroke-width="2" stroke-linecap="round" />
+                <line x1="83" y1="40" x2="97" y2="36.5" stroke="#2d1e17" stroke-width="2" stroke-linecap="round" />
+                <ellipse cx="62" cy="84" rx="9" ry="5.5" fill="#f6a6b8" opacity="0.55" />
+                <ellipse cx="118" cy="84" rx="9" ry="5.5" fill="#f6a6b8" opacity="0.55" />
+                <g class="eye-blink">
+                  <circle cx="72" cy="72" r="9.5" fill="#3a241b" />
+                  <circle cx="72" cy="74" r="6" fill="#5e3a28" />
+                  <path d="M75 65.5 L76.2 68.1 L79 68.4 L76.9 70.2 L77.5 72.9 L75 71.4 L72.5 72.9 L73.1 70.2 L71 68.4 L73.8 68.1 Z" fill="#ffffff" />
+                  <circle cx="68.5" cy="76.5" r="2.1" fill="#ffe18d" />
+                  <circle cx="108" cy="72" r="9.5" fill="#3a241b" />
+                  <circle cx="108" cy="74" r="6" fill="#5e3a28" />
+                  <path d="M111 65.5 L112.2 68.1 L115 68.4 L112.9 70.2 L113.5 72.9 L111 71.4 L108.5 72.9 L109.1 70.2 L107 68.4 L109.8 68.1 Z" fill="#ffffff" />
+                  <circle cx="104.5" cy="76.5" r="2.1" fill="#ffe18d" />
+                </g>
+                <path d="M84 82 Q87 85.5 90 81.5 Q93 85.5 96 82" fill="none" stroke="#4d3226" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                <g id="uniCoffee" class="hidden">
+                  <rect x="132" y="108" width="22" height="19" rx="5" fill="#fff7ee" stroke="#2d1e17" stroke-width="3.2" />
+                  <path d="M154 113 C161 113, 161 121, 154 121" fill="none" stroke="#2d1e17" stroke-width="3.2" stroke-linecap="round" />
+                  <path class="steam-line" d="M139 102 Q137 97 140 93" fill="none" stroke="#e9c46a" stroke-width="2.2" stroke-linecap="round" />
+                  <path class="steam-line delay" d="M147 102 Q145 97 148 93" fill="none" stroke="#e9c46a" stroke-width="2.2" stroke-linecap="round" />
+                </g>
+              </svg>
+
+              <!-- Storybook Chibi Cthulhu (Sticker Style) -->
+              <svg id="cthSvg" class="pet-svg hidden" viewBox="0 0 180 155" aria-label="Chibi Cthulhu">
+                <ellipse cx="90" cy="140" rx="44" ry="6" fill="#120d0c" opacity="0.32" />
+                <path class="cth-wing-left" d="M58 96 C38 82, 30 98, 42 110 C48 116, 56 112, 60 108 Z" fill="#529e8d" stroke="#2d1e17" stroke-width="4" stroke-linejoin="round" />
+                <path class="cth-wing-right" d="M122 96 C142 82, 150 98, 138 110 C132 116, 124 112, 120 108 Z" fill="#529e8d" stroke="#2d1e17" stroke-width="4" stroke-linejoin="round" />
+                <path d="M58 90 C52 110, 56 132, 70 137 C82 140, 98 140, 110 137 C124 132, 128 110, 122 90 Z" fill="#63b39f" stroke="#2d1e17" stroke-width="4.5" stroke-linejoin="round" />
+                <g>
+                  <path d="M72 95 L74 108 M108 95 L106 108" stroke="#8fb998" stroke-width="4" stroke-linecap="round" />
+                  <path d="M72 95 L74 108 M108 95 L106 108" stroke="#2d1e17" stroke-width="1.6" stroke-linecap="round" fill="none" />
+                  <path d="M68 106 Q90 112 112 106 L116 128 Q90 135 64 128 Z" fill="#b8d8be" stroke="#2d1e17" stroke-width="3" stroke-linejoin="round" />
+                  <path d="M66.5 113 Q90 118 113.5 113" fill="none" stroke="#6f9c78" stroke-width="2" stroke-linecap="round" />
+                  <path d="M75 117.5 Q90 120.5 105 117.5 L106.5 126 Q90 130.5 73.5 126 Z" fill="#a2cba9" stroke="#2d1e17" stroke-width="1.6" stroke-linejoin="round" />
+                  <path d="M77.5 119.5 Q90 122 102.5 119.5" fill="none" stroke="#fffaf3" stroke-width="1.1" stroke-dasharray="2.2 2" stroke-linecap="round" />
+                  <rect x="86.5" y="121.2" width="6.5" height="4.8" rx="1.2" fill="#fffaf3" stroke="#2d1e17" stroke-width="1" />
+                  <path d="M93 122.4 C95 122.4, 95 124.8, 93 124.8" fill="none" stroke="#2d1e17" stroke-width="0.9" stroke-linecap="round" />
+                  <path d="M88.5 120 Q88 118.6 89 117.8" fill="none" stroke="#6f9c78" stroke-width="0.9" stroke-linecap="round" />
+                  <path d="M91 120 Q90.5 118.6 91.5 117.8" fill="none" stroke="#6f9c78" stroke-width="0.9" stroke-linecap="round" />
+                  <circle cx="74" cy="108" r="1.4" fill="#fffaf3" stroke="#2d1e17" stroke-width="0.9" />
+                  <circle cx="106" cy="108" r="1.4" fill="#fffaf3" stroke="#2d1e17" stroke-width="0.9" />
+                </g>
+                <ellipse cx="76" cy="135" rx="10" ry="6.5" fill="#63b39f" stroke="#2d1e17" stroke-width="3.6" />
+                <ellipse cx="104" cy="135" rx="10" ry="6.5" fill="#63b39f" stroke="#2d1e17" stroke-width="3.6" />
+                <ellipse cx="90" cy="72" rx="40" ry="33" fill="#63b39f" stroke="#2d1e17" stroke-width="4.5" />
+                <path d="M72 44 Q90 36 108 44" fill="none" stroke="#428273" stroke-width="3" stroke-linecap="round" opacity="0.6" />
+                <ellipse cx="62" cy="82" rx="8.5" ry="5" fill="#f6a6b8" opacity="0.55" />
+                <ellipse cx="118" cy="82" rx="8.5" ry="5" fill="#f6a6b8" opacity="0.55" />
+                <g class="eye-blink">
+                  <circle cx="72" cy="70" r="9.5" fill="#231813" />
+                  <circle cx="72" cy="72" r="6" fill="#3a2820" />
+                  <path d="M75 63.5 L76.2 66.1 L79 66.4 L76.9 68.2 L77.5 70.9 L75 69.4 L72.5 70.9 L73.1 68.2 L71 66.4 L73.8 66.1 Z" fill="#ffffff" />
+                  <circle cx="68.5" cy="74.5" r="2.1" fill="#ffe18d" />
+                  <circle cx="108" cy="70" r="9.5" fill="#231813" />
+                  <circle cx="108" cy="72" r="6" fill="#3a2820" />
+                  <path d="M111 63.5 L112.2 66.1 L115 66.4 L112.9 68.2 L113.5 70.9 L111 69.4 L108.5 70.9 L109.1 68.2 L107 66.4 L109.8 66.1 Z" fill="#ffffff" />
+                  <circle cx="104.5" cy="74.5" r="2.1" fill="#ffe18d" />
+                </g>
+                <path class="cth-tentacle-1" d="M78 88 C74 96, 74 106, 80 108 C84 109, 85 102, 85 95" fill="#63b39f" stroke="#2d1e17" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+                <path class="cth-tentacle-2" d="M86 90 C85 98, 86 110, 90 111 C94 110, 95 98, 94 90" fill="#63b39f" stroke="#2d1e17" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+                <path class="cth-tentacle-3" d="M102 88 C106 96, 106 106, 100 108 C96 109, 95 102, 95 95" fill="#63b39f" stroke="#2d1e17" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+                <g id="cthCoffee" class="hidden">
+                  <rect x="132" y="108" width="22" height="19" rx="5" fill="#fff7ee" stroke="#2d1e17" stroke-width="3.2" />
+                  <path d="M154 113 C161 113, 161 121, 154 121" fill="none" stroke="#2d1e17" stroke-width="3.2" stroke-linecap="round" />
+                  <path class="steam-line" d="M139 102 Q137 97 140 93" fill="none" stroke="#e9c46a" stroke-width="2.2" stroke-linecap="round" />
+                  <path class="steam-line delay" d="M147 102 Q145 97 148 93" fill="none" stroke="#e9c46a" stroke-width="2.2" stroke-linecap="round" />
+                </g>
+              </svg>
+            </div>
+          </button>
+
+          <div class="pet-hint">Tap your buddy for a little cheer</div>
+        </section>
+
+        <!-- Optional BYOK API Keys Panel -->
+        <details id="apiDetails" class="api-details">
+          <summary class="api-summary">
+            <span>API Keys (Optional &mdash; BYOK)</span>
+            <span id="apiStatusBadge" class="api-badge">Using fallback bank</span>
+          </summary>
+          <div class="api-body">
+            <!-- Gemini API Key -->
+            <div>
+              <div class="field-label" style="margin-bottom: 4px;">
+                <label for="apiKeyInput">Gemini API Key (Recommended)</label>
+              </div>
+              <div class="api-input-row">
+                <input
+                  id="apiKeyInput"
+                  type="password"
+                  class="text-input"
+                  placeholder="Paste your Gemini API key (stays in this browser)"
+                  autocomplete="off"
+                />
+                <button id="clearApiKeyBtn" type="button" class="api-clear-btn">Clear</button>
+              </div>
+              <p class="api-help" style="margin-top: 4px;">
+                Get a free key at
+                <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey</a>
+                &rarr; <strong>Get API key</strong> &rarr; <strong>Create API key</strong>.
+              </p>
+            </div>
+
+            <!-- OpenRouter API Key -->
+            <div style="margin-top: 6px; padding-top: 8px; border-top: 1px dashed var(--border);">
+              <div class="field-label" style="margin-bottom: 4px;">
+                <label for="openrouterKeyInput">OpenRouter API Key (Multi-Model / Free Tier)</label>
+              </div>
+              <div class="api-input-row">
+                <input
+                  id="openrouterKeyInput"
+                  type="password"
+                  class="text-input"
+                  placeholder="sk-or-... (optional alternative to Gemini)"
+                  autocomplete="off"
+                />
+                <button id="clearOpenrouterKeyBtn" type="button" class="api-clear-btn">Clear</button>
+              </div>
+              <p class="api-help" style="margin-top: 4px;">
+                Go to
+                <a href="https://openrouter.ai/keys" target="_blank" rel="noopener noreferrer">openrouter.ai/keys</a>
+                &rarr; Sign in &rarr; <strong>Create Key</strong>. Lets you use free models via <code>openrouter/free</code>.
+              </p>
+            </div>
+
+            <!-- Groq API Key -->
+            <div style="margin-top: 6px; padding-top: 8px; border-top: 1px dashed var(--border);">
+              <div class="field-label" style="margin-bottom: 4px;">
+                <label for="groqKeyInput">Groq API Key (Fast / Free Tier)</label>
+              </div>
+              <div class="api-input-row">
+                <input
+                  id="groqKeyInput"
+                  type="password"
+                  class="text-input"
+                  placeholder="gsk_... (optional alternative chatbot)"
+                  autocomplete="off"
+                />
+                <button id="clearGroqKeyBtn" type="button" class="api-clear-btn">Clear</button>
+              </div>
+              <p class="api-help" style="margin-top: 4px;">
+                Go to
+                <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer">console.groq.com/keys</a>
+                &rarr; Sign in &rarr; <strong>Create API Key</strong>. Great fast chatbot option with a free tier.
+              </p>
+            </div>
+
+            <p class="api-help" style="margin-top: 4px;">
+              Whichever API key you enter is used first (priority: Gemini &rarr; OpenRouter &rarr; Groq). All keys are saved only in your browser's <code>localStorage</code>.
+            </p>
+          </div>
+        </details>
+      </div>
+
+      <!-- Column 2 (40%): Setup Inputs & Active Session Controls -->
+      <div class="col-side">
+        <!-- Session Setup Panel -->
+        <section id="setupPanel" class="panel" aria-label="Session setup">
+          <div class="setup-grid">
+            <div>
+              <div class="field-label">
+                <label for="userNameInput">Your name / streamer name (optional)</label>
+              </div>
+              <input
+                id="userNameInput"
+                type="text"
+                class="text-input"
+                placeholder="e.g. Alex, Nova, CozyCat..."
+                autocomplete="off"
+              />
+            </div>
+
+            <div>
+              <div class="field-label">
+                <label for="gameTitleInput">Game title</label>
+              </div>
+              <input
+                id="gameTitleInput"
+                type="text"
+                class="text-input"
+                placeholder="Type any game title you're playing..."
+                value="Onechanbara Z2: Chaos"
+                autocomplete="off"
+              />
+            </div>
+
+            <div>
+              <div class="field-label">
+                <label for="gameCategorySelect">Game category</label>
+                <span id="detectedCategoryLabel" class="pace-note"></span>
+              </div>
+              <select id="gameCategorySelect" class="select-input">
+                <option value="auto">Let API detect from Game Title</option>
+                <option value="music">Music / Rhythm</option>
+                <option value="fps_coop">Fast FPS / Online Co-op</option>
+                <option value="rpg">RPG / JRPG</option>
+                <option value="action_adv">Action-Adventure</option>
+                <option value="horror">Horror</option>
+                <option value="general">Other / Variety</option>
+              </select>
+              <br>
+              <span style="font-size: 12px;  display: inline-flex; line-height: -10px;">*Auto-detect only covers a limited list of games. Add an API key for custom questions</span>
+              <div id="customCategoryWrap" class="hidden" style="margin-top: 8px;">
+                <input
+                  id="customCategoryInput"
+                  type="text"
+                  class="text-input"
+                  placeholder="e.g. Retro, old school, RTA, cozy sim..."
+                  autocomplete="off"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="field-label">
+              <span>Batch pacing</span>
+              <span class="field-value">10 prompts • 20 min each</span>
+            </div>
+            <p class="api-help" style="margin-top: 2px;">
+              Generates <strong>10 questions in 1 request</strong> to save your free API quota. Once you finish the batch, I'll ask before generating more!
+            </p>
+          </div>
+
+          <button id="startBtn" type="button" class="primary-btn">Start Cozy Session</button>
+          <div id="statusBox" class="status-note"></div>
+        </section>
+
+        <!-- Active Companion Controls Panel -->
+        <section id="activePanel" class="panel hidden" aria-label="Active session controls">
+          <div class="meta-row">
+            <span id="activeGameBadge" class="game-badge">DJMax Respect V</span>
+            <span id="promptCounter" class="counter-badge">1 / 10</span>
+          </div>
+
+          <div class="progress-track" aria-hidden="true">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+
+          <div class="timer-row">
+            <span id="timerLabel">Next prompt in</span>
+            <span id="timerClock" class="timer-clock">20:00</span>
+          </div>
+
+          <div class="controls-stack">
+            <div class="controls-row-2">
+              <button id="nextPromptBtn" type="button" class="ctrl-btn primary-action">
+                <span aria-hidden="true">💬</span>
+                <span>Next Question</span>
+              </button>
+              <button id="pauseResumeBtn" type="button" class="ctrl-btn">
+                <span aria-hidden="true">⏸️</span>
+                <span>Pause</span>
+              </button>
+            </div>
+
+            <div class="controls-row-2">
+              <button id="coffeeBtn" type="button" class="ctrl-btn">
+                <span aria-hidden="true">☕</span>
+                <span>Coffee Break</span>
+              </button>
+              <button id="feedPetBtn" type="button" class="ctrl-btn cozy-rose">
+                <span aria-hidden="true">🍪</span>
+                <span>Feed the Pet</span>
+              </button>
+            </div>
+
+            <button id="degenBtn" type="button" class="ctrl-btn degen-action" title="Inject one chaotic degen meme question into the mix">
+              <span aria-hidden="true">🔥</span>
+              <span>Drop a Degen Question</span>
+              <span aria-hidden="true">💀</span>
+            </button>
+
+            <button id="generateMoreBtn" type="button" class="primary-btn hidden">
+              ✨ Generate 10 More Questions
+            </button>
+
+            <button id="newSessionBtn" type="button" class="ctrl-btn back-action">
+              <span aria-hidden="true">←</span>
+              <span>Back to Setup</span>
+            </button>
+          </div>
+
+          <div id="activeStatusBox" class="status-note"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+<script src="js/effects.js" type="application/javascript"></script>
+</html>
