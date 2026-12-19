@@ -251,8 +251,8 @@
     }
 
     .pet-wrapper {
-      width: 280px;
-      height: 236px;
+      width: 290px;
+      height: 290px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -265,8 +265,8 @@
     }
 
     .pet-svg {
-      width: 272px;
-      height: 228px;
+      width: 290px;
+      height: 290px;
       display: block;
       filter:
         drop-shadow(2px 0 0 #ffffff)
